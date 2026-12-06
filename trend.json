@@ -916,12 +916,23 @@
     },
     {
       "at": "2026-12-05T15:56:43.962Z",
+      "sha": "93b813b034013b9a21551f89f5d0c7aa99909665",
+      "node": "v24.22.3",
+      "runs": 10,
+      "medianMs": {
+        "sync --quiet": 144.899,
+        "add --list": 148.545
+      },
+      "bundleBytes": 1661951
+    },
+    {
+      "at": "2026-12-06T15:57:52.591Z",
       "runs": 10,
       "sha": "93b813b034013b9a21551f89f5d0c7aa99909665",
       "node": "v24.22.3",
       "medianMs": {
-        "sync --quiet": 144.899,
-        "add --list": 148.545
+        "sync --quiet": 107.882,
+        "add --list": 109.735
       },
       "bundleBytes": 1661951
     }
