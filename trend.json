@@ -1092,14 +1092,25 @@
     },
     {
       "at": "2026-12-21T16:15:18.742Z",
-      "runs": 10,
       "sha": "21d85d735daa47f2a6d50da90537b4941a306a36",
       "node": "v24.24.0",
+      "runs": 10,
       "medianMs": {
         "sync --quiet": 143.723,
         "add --list": 146.066
       },
       "bundleBytes": 1661951
+    },
+    {
+      "at": "2026-12-22T14:38:46.580Z",
+      "runs": 10,
+      "sha": "24ffa0ebbe8d6454936dcd2da52199952a3634d8",
+      "node": "v24.24.0",
+      "medianMs": {
+        "sync --quiet": 100.647,
+        "add --list": 102.802
+      },
+      "bundleBytes": 1635922
     }
   ]
 }
