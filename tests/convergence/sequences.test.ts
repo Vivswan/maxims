@@ -12,7 +12,7 @@
 import { expect, test } from "bun:test";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { HOOK_COMMAND } from "../../src/harnesses/contract.ts";
 import { emptyState } from "../../src/state/schema.ts";
 import { WRITTEN_BY } from "../../src/state/store.ts";
@@ -359,7 +359,7 @@ test(
   async () => {
     await checkProperty(
       "sequence equivalence",
-      fc.asyncProperty(sequence, async (steps) => {
+      fc.property(sequence, async (steps) => {
         await withSources(false, async (world) => {
           const model = await runSequence(world, steps);
           const sequenced = fileSnapshot(world.userHome, RUN_RECORDS_AND_STATE);
@@ -384,7 +384,7 @@ test(
   async () => {
     await checkProperty(
       "sync N equals sync 1",
-      fc.asyncProperty(sequence, fc.integer({ min: 1, max: 5 }), async (steps, extra) => {
+      fc.property(sequence, fc.integer({ min: 1, max: 5 }), async (steps, extra) => {
         await withSources(false, async (world) => {
           await runSequence(world, steps);
           expect((await runReal(world, ["sync"])).code).toBe(0);
@@ -416,7 +416,7 @@ test(
   async () => {
     await checkProperty(
       "add then remove",
-      fc.asyncProperty(addOp, async (step) => {
+      fc.property(addOp, async (step) => {
         await withSources(false, async (world) => {
           const settings = join(world.userHome, ".claude", "settings.json");
           mkdirSync(join(world.userHome, ".claude"), { recursive: true });
@@ -457,7 +457,7 @@ test(
   async () => {
     await checkProperty(
       "restore",
-      fc.asyncProperty(fc.array(addOp, { minLength: 1, maxLength: 3 }), async (steps) => {
+      fc.property(fc.array(addOp, { minLength: 1, maxLength: 3 }), async (steps) => {
         await withSources(true, async (world) => {
           const project = world.cwd;
           // A harness named explicitly at project scope must have its folder there already.
@@ -498,7 +498,7 @@ test(
   async () => {
     await checkProperty(
       "store missing",
-      fc.asyncProperty(sequence, async (steps) => {
+      fc.property(sequence, async (steps) => {
         await withSources(false, async (world) => {
           const model = await runSequence(world, steps);
           fc.pre(model.sources.size > 0);
@@ -544,7 +544,7 @@ test(
   async () => {
     await checkProperty(
       "orphan sweep",
-      fc.asyncProperty(sequence, async (steps) => {
+      fc.property(sequence, async (steps) => {
         await withSources(false, async (world) => {
           await runSequence(world, steps);
           // A home that never recorded intent has nothing to plan against, so no sweep runs there.

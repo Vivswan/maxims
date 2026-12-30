@@ -16,8 +16,7 @@ export type HarnessSmokeCli = (typeof HARNESS_SMOKE_CLIS)[number];
 
 // bun omits the timing of a test that took no measurable time, so a pass or fail can carry none.
 export type SmokeRowResult =
-  | { status: "pass" | "fail"; ms: number | null }
-  | { status: "skip" | "absent" };
+  { status: "pass" | "fail"; ms: number | null } | { status: "skip" | "absent" };
 
 // What the tier reads back out of the suite's output.
 //   summary -> bun's closing `Ran N tests across M files.` line; null when the suite never got there

@@ -76,9 +76,7 @@ export function sharedBlockFile(target: SharedBlockTarget, root: string): string
 // characters and its `global_rules.md` at 6,000, so a cap may differ per scope; the strategies
 // read it only through `byteBudgetFor`.
 export type ByteBudget =
-  | number
-  | { project: number; global?: number }
-  | { project?: number; global: number };
+  number | { project: number; global?: number } | { project?: number; global: number };
 
 export function byteBudgetFor(budget: ByteBudget | undefined, scope: Scope): number | undefined {
   return typeof budget === "number" ? budget : budget?.[scope];
@@ -172,8 +170,7 @@ export type UnreadableLayer = "skips-the-file" | "refuses-to-start";
 // directory it belongs to (the one holding Codex's `.codex`), which `projectTrust` is looked up
 // for; the user layers are where that lookup reads.
 export type TierLayer =
-  | { scope: "project"; path: string; dir: string }
-  | { scope: "global"; path: string };
+  { scope: "project"; path: string; dir: string } | { scope: "global"; path: string };
 
 // Project layers the harness applies only where a user layer marks the directory trusted: the
 // first of `<table>.<dir>.<key>` set for the layer's directory, then for the project root, must

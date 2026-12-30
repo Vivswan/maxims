@@ -8,8 +8,7 @@ export type Collision = {
 };
 
 export type RenameAnswer =
-  | { kind: "renamed"; rename: Record<MemoryName, MemoryName> }
-  | { kind: "declined" };
+  { kind: "renamed"; rename: Record<MemoryName, MemoryName> } | { kind: "declined" };
 
 // The dedupe prompt: one `text` per colliding memory, defaulting to `<name>-<suffix>` where the
 // suffix is the incoming source's repo name, validated as a memory name that no installed or

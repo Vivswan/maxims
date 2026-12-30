@@ -18,13 +18,10 @@ import { extractTarball } from "./tarball.ts";
 export type RepoCoordinate = { owner: string; repo: string };
 
 export type ExecResult =
-  | { kind: "exited"; code: number; stdout: Uint8Array; stderr: string }
-  | { kind: "absent" };
+  { kind: "exited"; code: number; stdout: Uint8Array; stderr: string } | { kind: "absent" };
 
 export type GitOutcome<T> =
-  | { kind: "ok"; value: T }
-  | { kind: "absent" }
-  | { kind: "failed"; message: string };
+  { kind: "ok"; value: T } | { kind: "absent" } | { kind: "failed"; message: string };
 
 // `header` is the only way the ladder's own token reaches git; it never appears in a URL or an
 // argument.
@@ -33,9 +30,7 @@ export type GitOutcome<T> =
 //   header   one complete header line applied to that URL only, so an `insteadOf` rewrite to
 //            another host cannot carry it along
 export type GitCredentials =
-  | { kind: "none" }
-  | { kind: "inherited" }
-  | { kind: "header"; header: string };
+  { kind: "none" } | { kind: "inherited" } | { kind: "header"; header: string };
 export type GitCallOptions = { credentials: GitCredentials };
 export type GitCloneOptions = GitCallOptions & { sparsePath?: string };
 
@@ -143,9 +138,7 @@ export function tokenFor(env: NodeJS.ProcessEnv, host: string): string | undefin
 }
 
 export type RungOutcome<T> =
-  | { kind: "ok"; value: T }
-  | { kind: "skipped" }
-  | { kind: "failed"; failure: FetchFailure };
+  { kind: "ok"; value: T } | { kind: "skipped" } | { kind: "failed"; failure: FetchFailure };
 
 // A `fallback` rung runs only when the rung before it could not be tried at all (its binary is
 // absent) or failed for a reason a second transport can fix; a network failure is not one, so it

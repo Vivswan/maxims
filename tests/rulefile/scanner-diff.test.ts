@@ -5,7 +5,7 @@
 // appended forever. The oracle never ships: micromark is 20x to 30x slower on 3 MB files and
 // quadratic in list nesting, which a session-start hook cannot afford.
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { closerFor, scanLines } from "../../src/rulefile/block.ts";
 import { FUZZ_MULTIPLIER, fragments, fuzz } from "../fuzz/shared.ts";

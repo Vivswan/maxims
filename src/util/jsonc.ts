@@ -66,8 +66,7 @@ export type JsonDialect = "json" | "json-with-comments" | "jsonc";
 // The dialect a file is judged in, with the vendor named where a judgment can refuse: the refusal
 // says who would skip the file, which is the fact a user needs to accept the fix.
 export type JsonReader =
-  | { dialect: "jsonc" }
-  | { dialect: Exclude<JsonDialect, "jsonc">; vendor: string };
+  { dialect: "jsonc" } | { dialect: Exclude<JsonDialect, "jsonc">; vendor: string };
 
 export const JSONC: JsonReader = { dialect: "jsonc" };
 

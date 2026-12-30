@@ -111,8 +111,7 @@ export const ProjectLockSchema = z
 export type ProjectLock = z.infer<typeof ProjectLockSchema>;
 
 export type ParsedProjectLock =
-  | { ok: "parsed"; lock: ProjectLock }
-  | { ok: "corrupt"; issues: string[] };
+  { ok: "parsed"; lock: ProjectLock } | { ok: "corrupt"; issues: string[] };
 
 // The version is judged before the shape and neither direction is climbed: the lock is small and
 // `share` writes it whole from state, so an older one is refused rather than migrated.

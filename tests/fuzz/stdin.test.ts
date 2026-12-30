@@ -4,7 +4,7 @@
 // Every byte here comes from a harness maxims does not control, so the hook path answers for all.
 import { expect, jest, test } from "bun:test";
 import { EventEmitter } from "node:events";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { util } from "zod";
 import { HARNESS_IDS } from "../../src/contracts/harness-id.ts";
 import type { HookStdout } from "../../src/harnesses/contract.ts";

@@ -8,7 +8,7 @@
 // path prefixes) with the characters the marker and segment rules refuse.
 import { expect, test } from "bun:test";
 import { isAbsolute } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   parseSourceArgument,
   parseSourceSelector,

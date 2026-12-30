@@ -61,9 +61,7 @@ export interface Console {
 // A multiselect either answers, is cancelled by the user (Ctrl-C), or could not be asked at all;
 // the caller treats the last two differently: one ends the run, the other falls back.
 export type SelectAnswer =
-  | { kind: "chosen"; values: string[] }
-  | { kind: "cancelled" }
-  | { kind: "silent" };
+  { kind: "chosen"; values: string[] } | { kind: "cancelled" } | { kind: "silent" };
 
 export type InteractiveStreams = {
   output: Writable;
