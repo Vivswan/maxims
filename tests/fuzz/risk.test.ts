@@ -10,7 +10,7 @@
 // MS_PER_KIB: the existing adversarial rows finish a million characters in 500 ms, and that rate,
 // half a millisecond per KiB, is the budget every random input of up to 64 KiB is held to.
 import { expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { RISK_KINDS, riskWarnings } from "../../src/memory/risk.ts";
 import { outcome } from "../shared/outcome.ts";
 import { PROPERTY_TIMEOUT_MS } from "../shared/property.ts";

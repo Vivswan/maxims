@@ -19,8 +19,7 @@ import type {
 import { storePathFor } from "../util/home.ts";
 
 export type SourceRef =
-  | { kind: "tracking" | "pinned"; ref: string }
-  | { kind: "copied" | "live"; path: string };
+  { kind: "tracking" | "pinned"; ref: string } | { kind: "copied" | "live"; path: string };
 
 // The rule lines a held revision adds, removes or changes against the installed store copy, both
 // read through the source's selection and rename map so a hidden or unselected memory never

@@ -51,9 +51,7 @@ type StatePaths = { home: string; state: RootedPath; lock: string };
 // and `settle` is called from one place, `readUnderLock`, so the bytes it acts on were read while
 // this process held the lock.
 type Report =
-  | { kind: "absent" }
-  | { kind: "current"; state: State }
-  | { kind: "newer"; version: number };
+  { kind: "absent" } | { kind: "current"; state: State } | { kind: "newer"; version: number };
 type Mutation = { kind: "corrupt"; issues: string[] } | { kind: "migrated"; state: State };
 type Inspection = Report | Mutation;
 

@@ -4,7 +4,7 @@
 // is bytes a source repository controls, so each parser must answer for all of them.
 import { expect, test } from "bun:test";
 import { basename } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { stringify } from "yaml";
 import {
   hiddenCharacters,
@@ -335,7 +335,7 @@ test(
 );
 
 // Six names shared by every slot: the rename rule fires only when a rename key reuses a name an incoming memory or a link carries, and draws from a space of thousands of names rarely reuse one.
-const memoryName = fc.constantFrom("a", "b", "c", "d-e", "f1", "g");
+const memoryName: fc.Arbitrary<string> = fc.constantFrom("a", "b", "c", "d-e", "f1", "g");
 
 // A body is built from the links it is meant to carry, so the expected unmet set comes from the
 // generator and not from the extractor under test.

@@ -16,7 +16,7 @@
 // MS_PER_KIB: the scanner is documented linear, and the 3 MiB rows finish in well under a second
 // on a slow runner, so a millisecond per KiB is the rate every random file is held to.
 import { expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { MemoryName } from "../../src/memory/contract.ts";
 import {
   MarkerRefused,

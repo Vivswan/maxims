@@ -687,8 +687,7 @@ export type TargetSpec = z.infer<typeof Target>;
 export type HookSpecData = z.infer<typeof Hook>;
 
 export type ParsedHarnessSpec<Spec extends HarnessSpec = HarnessSpec> =
-  | { ok: true; spec: Spec }
-  | { ok: false; issues: string[] };
+  { ok: true; spec: Spec } | { ok: false; issues: string[] };
 
 export function parseHarnessSpec(json: unknown): ParsedHarnessSpec;
 export function parseHarnessSpec(

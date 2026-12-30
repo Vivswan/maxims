@@ -45,7 +45,8 @@ const SLOW_READER = '{ "$@" 2>&1; echo "$?" > "$MAXIMS_TIER_EXIT_FILE"; } | { sl
 //   slow   -> the truncation case, read as the job reads it: through a process slower than the tier's writes; a reader that starts only after the tier exited is that condition at its limit, since what the tier queued instead of writing is gone
 type Reader = "direct" | "slow";
 
-type TierRun = { exitCode: number; log: string };
+// A tier a signal ended has no exit code; no case expects one, so the null fails its row.
+type TierRun = { exitCode: number | null; log: string };
 
 function runTier(dir: string, suiteStderr: string, reader: Reader): TierRun {
   const bin = join(dir, "bin");

@@ -190,8 +190,7 @@ export type ResolveIncomingInput = {
 };
 
 export type ResolveIncomingOutcome =
-  | { ok: true; names: MemoryName[] }
-  | Exclude<Resolution, { ok: true }>;
+  { ok: true; names: MemoryName[] } | Exclude<Resolution, { ok: true }>;
 
 // The dedupe walk and the cap check a source about to be recorded is judged by, the same ones
 // every sync runs: what is installed owns its names in installation order, the incoming memories

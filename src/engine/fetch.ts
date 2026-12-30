@@ -422,8 +422,7 @@ async function visibleChangeLines(
 }
 
 export type HeldRevision =
-  | { kind: "memories"; memories: SourceMemory[] }
-  | { kind: "forgotten"; line: string };
+  { kind: "memories"; memories: SourceMemory[] } | { kind: "forgotten"; line: string };
 
 // The held tree as `accept` would land it and `show` reads it. The recorded sha names the
 // revision as fetched, so the tree counts only while it still produces the summary the hold

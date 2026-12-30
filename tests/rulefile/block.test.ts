@@ -3,7 +3,7 @@
 // token is a file-read primitive on Claude Code, and any byte changed outside the pair is a user's
 // hand-written rule silently rewritten. None of that is enforced by anything but these rows.
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { MemoryName } from "../../src/memory/contract.ts";
 import {
   MarkerRefused,
@@ -1478,8 +1478,8 @@ describe("properties over arbitrary description bytes", () => {
     },
   );
 
-  test("for any bytes the pair round-trips, renders identically, escapes and stays at column 0", () => {
-    fc.assert(
+  test("for any bytes the pair round-trips, renders identically, escapes and stays at column 0", async () => {
+    await fc.assert(
       fc.property(renderCases, ({ description, detailPath, ...rest }) => {
         const blockInput = input({
           ...rest,
@@ -1516,8 +1516,8 @@ describe("properties over arbitrary description bytes", () => {
 });
 
 describe("properties over arbitrary user files", () => {
-  test("appending after a file with nothing left open keeps every byte, and stripping gives it back", () => {
-    fc.assert(
+  test("appending after a file with nothing left open keeps every byte, and stripping gives it back", async () => {
+    await fc.assert(
       fc.property(closedFiles, (before) => {
         const after = replaceBlock(before, SOURCE, BLOCK);
         expect(after.startsWith(before)).toBe(true);
@@ -1530,8 +1530,8 @@ describe("properties over arbitrary user files", () => {
     );
   });
 
-  test("appending after a file that may end inside a fence or raw HTML still lands one findable block and strips back out", () => {
-    fc.assert(
+  test("appending after a file that may end inside a fence or raw HTML still lands one findable block and strips back out", async () => {
+    await fc.assert(
       fc.property(openFiles, (before) => {
         const after = replaceBlock(before, SOURCE, BLOCK);
         expect(after.startsWith(before)).toBe(true);
@@ -1544,8 +1544,8 @@ describe("properties over arbitrary user files", () => {
     );
   });
 
-  test("a block quoted in a fence after a file with nothing left open is never a block", () => {
-    fc.assert(
+  test("a block quoted in a fence after a file with nothing left open is never a block", async () => {
+    await fc.assert(
       fc.property(closedFiles, fc.constantFrom("```", "````", "~~~"), (before, fence) => {
         const text = `${before}\n\n${fence}\n${BLOCK}${fence}\n`;
         expect(blocksFor(text, SOURCE)).toEqual([]);
@@ -1609,8 +1609,8 @@ describe("properties over arbitrary user files", () => {
     tail: fragments(gaps, { maxLength: 2 }),
     choice: fc.nat(),
   });
-  test("an accepted removal reads back in full as exactly the kept pairs", () => {
-    fc.assert(
+  test("an accepted removal reads back in full as exactly the kept pairs", async () => {
+    await fc.assert(
       fc.property(removals, ({ blocks, ending, tail, choice }) => {
         const before = blocks
           .map(([spread, block]) => `${spread}${block.replaceAll("\n", ending)}`)

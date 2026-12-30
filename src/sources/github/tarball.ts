@@ -1,33 +1,34 @@
 import { mkdir } from "node:fs/promises";
-import { extract, type ReadEntry } from "tar";
+import { type EntryData, extractSync } from "tar";
 import type { WarnSink } from "../tree.ts";
 
 // GitHub wraps every archive in one `<owner>-<repo>-<sha>/` folder; `strip` drops it so `destDir`
 // holds the repository root itself. `strict` turns anything tar would only warn about into a
-// failed extraction, so an entry is either written, skipped here with a warning, or fatal. `sync`
-// leaves no write in flight when that failure throws: the next rung empties and reuses `destDir`.
+// failed extraction, and the sync form leaves no write in flight when that failure throws: the
+// next rung empties and reuses `destDir`. The filter warns for each entry it rejects; an entry
+// whose type flag tar does not know is dropped before the filter sees it.
 export async function extractTarball(
   bytes: Uint8Array,
   destDir: string,
   warn: WarnSink,
 ): Promise<void> {
   await mkdir(destDir, { recursive: true });
-  const unpack = extract({
-    sync: true,
+  extractSync({
+    input: bytes,
     cwd: destDir,
     strip: 1,
     strict: true,
-    filter: (_path, entry) => rejectionReason(entry as ReadEntry) === null,
+    filter: (_path, entry) => {
+      const reason = rejectionReason(entry);
+      if (reason !== null) warn(`skipped tarball entry ${entry.path}: ${reason}`);
+      return reason === null;
+    },
   });
-  unpack.on("ignoredEntry", (entry: ReadEntry) => {
-    warn(`skipped tarball entry ${entry.path}: ${rejectionReason(entry)}`);
-  });
-  unpack.end(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength));
 }
 
 // tar would strip an absolute root and extract the rest; the store takes neither that nor a link.
 // The root is looked for after the top folder too: `top/c:d` is drive `c:` once `strip` has run.
-function rejectionReason(entry: ReadEntry): string | null {
+function rejectionReason(entry: EntryData): string | null {
   if (entry.type !== "File" && entry.type !== "Directory") {
     return `${entry.type} entries are never extracted`;
   }

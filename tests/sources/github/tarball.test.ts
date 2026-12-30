@@ -86,16 +86,12 @@ describe("extractTarball", () => {
         "skipped tarball entry example-user-rules-0123abc/memories/y.md: Link entries are never extracted",
       ],
     ],
-    [
-      "unknown type flag",
-      unsupportedTypeTarball,
-      [
-        "skipped tarball entry example-user-rules-0123abc/memories/odd.md: Unsupported entries are never extracted",
-      ],
-    ],
+    // tar drops an entry whose type flag it does not know before the filter sees it, so nothing
+    // names it; the boundary still owes that its bytes never land as a file.
+    ["unknown type flag", unsupportedTypeTarball, []],
   ];
   test.each(hostile)(
-    "%s entries write nothing outside the tree and warn",
+    "%s entries write nothing outside the tree, and the filter names each one it rejected",
     async (_label, tarball, expected) => {
       await withTempDir(async (dir) => {
         mkdirSync(join(dir, "sibling"));

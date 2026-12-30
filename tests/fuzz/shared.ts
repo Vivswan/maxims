@@ -1,7 +1,7 @@
 // Shared by every fuzz file: the knob reader scaled for cases that cost microseconds, the text
 // generators that reach the byte shapes a hand-written case list never does, and the timing helper
 // that turns a documented complexity into a per-input budget.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { util } from "zod";
 import { checkProperty, propertyKnobs } from "../shared/property.ts";
 
@@ -24,9 +24,7 @@ export async function fuzz<T>(
   const knobs = propertyKnobs();
   await checkProperty(
     name,
-    fc.asyncProperty(arbitrary, async (value) => {
-      await body(value);
-    }),
+    fc.property(arbitrary, body),
     { ...knobs, numRuns: knobs.numRuns * (options.multiplier ?? FUZZ_MULTIPLIER) },
     knobs.numRuns,
   );

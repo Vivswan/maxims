@@ -9,9 +9,7 @@ export const QUIET_DEBOUNCE_MS = 60_000;
 // machine's on a synced home. A stamp that is there but cannot be read is told from one that was
 // never written, so `doctor` reports the read failure and the debounce fails open on both.
 export type LastSync =
-  | { kind: "at"; at: Date }
-  | { kind: "absent" }
-  | { kind: "unreadable"; reason: string };
+  { kind: "at"; at: Date } | { kind: "absent" } | { kind: "unreadable"; reason: string };
 
 // Maxims writes the stamp, so text that is not a time is a stamp nobody can read, not a machine
 // that never synced; the next sync rewrites it.

@@ -96,8 +96,7 @@ export type Memory = {
 };
 
 export type ParsedMemory =
-  | { ok: true; memory: Memory; warning?: string }
-  | { ok: false; reason: string };
+  { ok: true; memory: Memory; warning?: string } | { ok: false; reason: string };
 
 // A parsed memory with the file lines `lint` prints. Every line is 1-based in the file as
 // authored, so `path:line` opens an editor on the problem. A problem with no place of its own
@@ -108,8 +107,7 @@ export type PlacedMemory =
 
 // A warning always comes with the line of the first key it names.
 type MemoryWarning =
-  | { warning: string; warningLine: number }
-  | { warning?: undefined; warningLine?: undefined };
+  { warning: string; warningLine: number } | { warning?: undefined; warningLine?: undefined };
 
 // The keys from the top of the frontmatter down to the one a finding is about.
 type KeyPath = readonly string[];
@@ -236,8 +234,7 @@ function keyLine(source: Frontmatter, path: KeyPath): number {
 }
 
 type ReadMetadata =
-  | { ok: true; metadata: MemoryMetadata; warnings: Finding[] }
-  | { ok: false; refusal: Finding };
+  { ok: true; metadata: MemoryMetadata; warnings: Finding[] } | { ok: false; refusal: Finding };
 
 // A `type` outside the contract's list stays under `extra` with a warning, never a refusal.
 function readType(metadata: MemoryMetadata, type: unknown): Finding[] {

@@ -8,8 +8,7 @@ export type FailureReport = { title: string; body: string };
 // A failed category always carries the evidence that tripped it, so the issue body can show the
 // diff, the table, or the exit codes instead of pointing at a run log.
 export type Outcome =
-  | { status: "pass"; summary: string }
-  | { status: "fail"; summary: string; report: FailureReport };
+  { status: "pass"; summary: string } | { status: "fail"; summary: string; report: FailureReport };
 
 // Callers print their own log copy, so a job with no summary file gets nothing here; a workflow's
 // `env:` line can leave the variable set but empty.

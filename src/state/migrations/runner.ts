@@ -51,8 +51,7 @@ export function dueMigrations<Document>(
 }
 
 export type MigrationResult =
-  | { kind: "migrated"; json: unknown }
-  | { kind: "unreachable"; oldest: number };
+  { kind: "migrated"; json: unknown } | { kind: "unreachable"; oldest: number };
 
 // A document below the first rung has no step to climb: the caller refuses it and says how the
 // file is made again. The runner checks only the version each step arrives at, never that it ran
